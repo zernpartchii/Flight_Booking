@@ -17,7 +17,7 @@ class RouteServiceProvider extends ServiceProvider
      *
      * @var string
      */
-    public const HOME = '/home';
+    public const HOME = '/account';
 
     /**
      * Define your route model bindings, pattern filters, and other route configuration.
@@ -25,6 +25,11 @@ class RouteServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureRateLimiting();
+
+        Route::model('schedule', \App\Models\FlightSchedule::class);
+        Route::model('slot', \App\Models\AppointmentSlot::class);
+        Route::model('customer', \App\Models\User::class);
+        Route::model('message', \App\Models\Feedback::class);
 
         $this->routes(function () {
             Route::middleware('api')
